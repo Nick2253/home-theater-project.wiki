@@ -1,6 +1,6 @@
 Welcome to my Home Theater Project!  This wiki serves as my stream-of-consciousness "build" log, starting with my initial setup, going through my design considerations, and finally working through the problems to create a final product.
 
-==Background==
+=Background=
 Prior to starting ''this'' particular iteration of the project, I had previously embarked on different variations on setting up a home theater and a home theater PC (HTPC), so I had some experience with home theater PCs and the software I plan on using.  However, I could never quite get everything working the way I wanted it, and I ended up scrapping multiple half-completed setups. However, the knowledge remained.  Here's a summary of my previous builds:
 
 === 2007-ish ===
