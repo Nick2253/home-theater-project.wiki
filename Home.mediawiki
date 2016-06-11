@@ -1,5 +1,3 @@
-==Home Theater Project==
-
 Welcome to my Home Theater Project!  This wiki serves as my stream-of-consciousness "build" log, starting with my initial setup, going through my design considerations, and finally working through the problems to create a final product.
 
 ==Background==
