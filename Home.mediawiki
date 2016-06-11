@@ -25,4 +25,24 @@ This time around, however, I was using the remote control to at least change vol
 
 === 2013-ish ===
 
-In 2012-ish, I used Kodi (then called XBMC) version 11 (code-name Eden) to create a HTPC.  While this worked very well initially, as I added more content and more plugins, I ran in to more and more problems.
+In late 2012/early 2013, I relocated back to my home town for work.  In the process, the hard drive in my HTPC died, so I decided to take another stab at the whole HTPC business.  I had recently acquired a new server, so I repurposed my C2D server as my new HTPC.  With a fancy new SSD installed, I used XBMC version 11 to create my HTPC front end.  
+
+While this worked very well initially (none of the WiFi problems I had before), as I added more content and more plugins, I ran in to more and more problems.  Most (if not all) of the problems were PEBKAC problems, but with the new job, I didn't have a whole lot of time to fuss with XBMC.
+
+Around this time was also when I got my first Android smartphone.  With Android, I discovered all sorts of software that allowed me to interface between my computer and my phone, ultimately allowing me to control my HTPC (at least in theory) from my phone.  This was an incredible development, but, again, I didn't have a whole lot of time to futz with it.
+
+Sadly, this experiment with XBMC was short lived, but I did end up acquiring a Logitech K400 mouse/keyboard combo, which has been absolutely fantastic up to this day.  Hopefully, when this project is all done, I'll be able to 
+retire it, but it's my workhorse for use right now.
+
+== Initial Hardware/Setup ==
+I'm currently equipped with the following:
+*HTPC:
+**Core2 Duo E6700
+**4GB RAM
+**GT430 GPU
+*Epson Home Cinema 8350
+*Logitech K400
+*Ortek VRC-1100 IR remote
+*Nexus 7 (2013)
+
+==
