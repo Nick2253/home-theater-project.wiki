@@ -44,3 +44,9 @@ I'm currently equipped with the following:
 *Logitech K400
 *Ortek VRC-1100 IR remote
 *Nexus 7 (2013)
+
+= Home Theater Components =
+For the Home Theater, I worked on components in the following order:
+*[[Remote Control]]
+*Main user interface
+*Additional stuff
