@@ -1,1 +1,60 @@
-Things!
+One of the biggest hangups I've had in the past about HTPCs is the complexity of controlling them.  Personally, I have no problem memorizing complex control schemes using IR remotes (e.g., push and hold 1 to go to input 1, push the green button to go to the movies tab), however, it's not just about me.  The "wife acceptance factor" (WAF) (or, more generally, "family acceptance factor" (FAF)) is critical for a HTPC success.  And such a control scheme does not bode well for WAF.
+
+When I was younger, I dreamed of having the Logitech Harmony 1000 remote.  I thought that the idea of a tablet with touch screen control was perfect, because it meant that, no matter how complicated the setup, you could always have context sensitive information displayed onscreen, making it easy for anyone to control the setup.  Fast forward to today, and now we don't need a super-expensive controller like the Harmony 1000 to accomplish this:  we can just use a tablet.
+
+For this project, I'm using my Nexus 7 (2013) as my remote control.
+
+== Background ==
+
+Originally, I assumed I would use my Ortek IR remote to control my HTPC, based largely on the fact that I already had it.  However, once I started researching control layouts (I was trying to see what the community had done in a similar situation), I discovered how much HTPC remotes had changed in the years since I purchased the Ortek.
+
+Immediately, I was confronted with a slew of remotes with air mice and build in keyboards, all primarily designed for the new Android HTPC market.  I realized that, while these new remotes solved the multiple device problem thanks to their integrated features, the problem I had with my Ortek was the same I had with these:  in order to support all the required features, the user had to memorize a mapping between the remote's buttons and the on-screen functionality.
+
+This sent me back to the drawing board, and I continued to browse through HTPC remotes.  During the process, I stumbled across someone who was using their Harmony 1100 with EventGhost to control their home theater, and I knew what I was going to do.
+
+I have a mostly unused Nexus 7 tablet.  I decided I was going to turn the tablet into my new HTPC (and home theater more generally) remote.  Thanks to the flexibility of Android, I knew I was going to be able to create some solution that would meet my goals.
+
+== Goals ==
+My goal for the remote piece are as follows:
+*A single device to handle all day-to-day home theater use needs.
+*A device that provides context-sensitive feedback/controls.
+*A device that is easy to use, and comfortable to hold.
+*A device that had good battery life, and is easy to charge.
+
+== Software ==
+The initial challenge, software-wise, was coming up with a solution that would communicate with EventGhost.  Since EventGhost can capture and respond to almost anything that goes on on the computer, the challenge was really just getting the tablet to communicate with the computer at all, as long as the interface was customizable.
+
+At first, I looked at the official EventGhost app on Android, but I rejected that quickly:  its interface was old and not very pretty, and I was highly limited on how I could organize and arrange buttons.  Next, I looked at a bunch of "universal control" apps, but they all lacked the customizability factor.  As I continued to search, and continued to refine my search terms, I finally came across a handful of fully customizable remote control apps for Android.
+
+[http://www.terremote.com/ TerRemote] was the first app I looked at, and it fit the bill perfectly, primarily because: (1) it supported round buttons, (2) it supported easy import/export (see below for more details), which was really important if I wanted to code the layouts, rather than fight with a touchscreen, and (3) it integrated cleanly with EventGhost and other Android apps.
+
+I did run across a few others, but they each had a few problems: (1) they did not support import/export or (2) they were not Android native (e.g., web apps like OpenRemote).  The second point was a problem, because it meant that, in order to change Android apps, the user had to "leave" the home theater experience and UI.
+
+I have more details about TerRemote below in the section "Working with TerRemote".
+
+== Preparing the Nexus 7 ==
+
+TerRemote does not support Immersive mode, so I knew I would have to do something to support that.  I also wanted to enable doubletap2wake functionality, so I knew I had to root my Nexus 7 and install ElementalX on it.  Here's more or less what I did:
+
+=== Root ===
+Before rooting, I made sure my tablet was all the way up to date.  As of my use, this meant running Android 6.0.1, with security patches up to May.  On my computer (Windows 10), I downloaded and installed the [https://developer.android.com/studio/index.html Android SDK] (scroll all the way down to the bottom to the "Get just the command line tools" section; you don't need the whole Android Studio).  Once installed, open the "Android SDK Manager", and scroll all the way down and select "Google USB Drivers".  You don't need anything other than the USB Drivers and the platform tools.
+
+On the Nexus 7, I enabled USB debugging from "Developer Mode".  On Windows, open an administrative command line, and go to "C:\Program Files (x86)\Android\android-sdk\platform-tools".  Run "adb devices" to see if adb is detecting the Nexus 7.  Run "adb reboot bootloader" to reboot the tablet to the bootloader.
+
+Once in recovery, you need to check "Device Manager" on Windows.  You should have an unknown device.  Install the drivers for this device, and point Windows at the "Android" folder in "Program Files (x86)".  It should find the Google driver and install.  Now you can run "fastboot OEM unlock".  Follow the on-screen instructions, and reboot.
+
+While the tablet is rebooting, download [https://twrp.me/devices/asusnexus72013wifi.html TWRP for the Nexus 7 (2013)].  Put it in the "platform-tools" folder.  When the tablet is back up, run "adb reboot bootloader" one more time.  Once in the bootloader, run "fastboot flash recovery [TWRP.image.name.img]".  Once the flashing is done, using the volume keys to select "Recovery", and the power button to boot directly to the recovery.  TWRP should do some final install work.  After it's done, reboot, and you'll go through the first run procedure again.  Since we're going to use this for a remote control, I chose to disable pretty much all services/syncing.
+
+If you get an error, it's because MM is encrypting the user folder.  I had to run "fastboot format userdata" to get it to work.  Then I went back and started from "fastboot flash..." command.
+
+Now, you need to install SuperSU (at least, that's my choice of Root Manager).  Download from [http://forum.xda-developers.com/showthread.php?t=1538053 the XDA thread] (I picked the stable version), and copy it to the platform-tools folder.  Run "adb reboot recovery" to get back to the recovery.  From TWRP, tap Advanced->Sideload.  Now, run "adb sideload [supersu.download.zip]".  You should see things start happening.  Reboot once you're done.  If it didn't install the apk, you'll need to download that yourself from the Play Store (I don't know, since I installed the apk from play store first).
+
+Congrats, you're rooted!
+
+=== ElementalX ===
+Now, it's time to update the kernel.  This is necessary to support the doubletap2wake or swipe2wake functionality.  This functionality will reduce your battery life, but I think it is totally worth it, because it means you don't have to fumble for the power button in the dark.  Based on my testing, a completely stock Nexus 7, as configured according to [http://forum.xda-developers.com/nexus-7-2013/general/how-to-improve-nexus-7s-battery-life-t3026498 this] guide, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but as configured, I'm looking at at least 4 days of battery life, which is more than enough for me (see battery life section below for more discussion).
+
+To install ElementalX, I downloaded it from the [http://elementalx.org/devices/nexus-7-2013/ ElementalX website] and again copied it to the platform-tools folder.  Get back to the sideload screen in TWRP, and run "adb sideload [elementalx.file.zip]".  The installer will prompt you for a bunch of options.  I just picked the defaults for now (though I did disable swipe2sleep), though I plan on going back through and optimizing if needed.  Finish the install, reboot, and you're done!
+
+=== Xposed Framework ===
+To support immersive mode, change the power button, and change the nav buttons, we need Xposed.  Get the Xposed zip from the [http://forum.xda-developers.com/showthread.php?t=3034811 XDA forum thread].  You know the routine: download it, move it, and sideload it.  This time around, you'll also need the APK (it's not part of the zip).  To install it, you have a couple options.  The easiest in my view is:  [http://android.wonderhowto.com/how-to/android-basics-enable-unknown-sources-sideload-apps-0161947/ enable "Unknown Sources"] on the Nexus, switch the [https://support.google.com/nexus/answer/2840804?hl=en USB mode to file transfer], download the APK to your computer, copy to your Nexus via My Computer->Nexus 7, use [https://play.google.com/store/apps/details?id=com.amaze.filemanager&hl=en Amaze File Manager] to browse to the /sdcard director, and then select the APK and install it.
