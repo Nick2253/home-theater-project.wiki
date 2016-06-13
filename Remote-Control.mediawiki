@@ -96,3 +96,9 @@ To create the layout, I'm manually editing the JSON file.  To get some examples,
 === Layouts ===
 For my remote, I plan on having 5 layouts: home (main media layout), power (on/off controls of the various devices), inputs (change the input on the receiver/projector), config (advanced configuration for the hardware), and lighting (change home lighting)  I also plan on having two pseudo-layouts: mouse/keyboard (which launches RemoteMouse) and Android Apps (which launches Nova Launcher).
 
+I'm not sure if I'm going to need a num-pad layout yet.  In my original idea, I was thinking I would include one, but I don't think it'll ever get used.
+
+I'm thinking that the config and Android Apps layouts could be "secret" options.  For example, long-press on the input layout button opens the config layout.  This does not infringe my earlier goal of being easy to use, since such options would not ordinarily be needed in day-to-day use.  It would also only be needed by me, and not anyone else.  I might even just make an entire "secret" menu, which gives me all the admin options.
+
+=== JSON ===
+[description about JSON]
