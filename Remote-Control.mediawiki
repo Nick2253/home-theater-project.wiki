@@ -30,7 +30,11 @@ At first, I looked at the official EventGhost app on Android, but I rejected tha
 
 I did run across a few others, but they each had a few problems: (1) they did not support import/export or (2) they were not Android native (e.g., web apps like OpenRemote).  The second point was a problem, because it meant that, in order to change Android apps, the user had to "leave" the home theater experience and UI.
 
-I have more details about TerRemote below in the section "Working with TerRemote".
+I have more details about TerRemote below in the section "TerRemote".
+
+In addition to TerRemote, I'm using RemoteMouse to provide mouse/keyboard functionality to my control scheme.  In theory, if I set everything up correctly, you should not need mouse/keyboard input.  If I find there is a particular use case for the mouse/keyboard, I'll try to add it to TerRemote.  But for now, RemoteMouse is the solution.
+
+As an aside, if anyone knows of a mouse/keyboard app that is ''only'' a mouse/keyboard app, please let me know.  All the mouse/keyboard apps I've found also have way more features that I don't need, like media controls, etc.  In particular, I ''really'' don't want an app that supports changing volume on the PC.  Because everything is going through a receiver, I want the HTPC's volume to be constant, and all volume changes apply to the receiver.  I can do this with TerRemote+EventGhost, but I can't stop RemoteMouse's volume controls.
 
 == Preparing the Nexus 7 ==
 
