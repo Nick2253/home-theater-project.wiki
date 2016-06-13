@@ -1,0 +1,1 @@
+All the content on this wiki is licensed under the [https://creativecommons.org/licenses/by/3.0/us/ CC-BY-3.0 license]; additional terms may apply.
