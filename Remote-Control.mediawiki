@@ -52,9 +52,25 @@ Now, you need to install SuperSU (at least, that's my choice of Root Manager).  
 Congrats, you're rooted!
 
 === ElementalX ===
-Now, it's time to update the kernel.  This is necessary to support the doubletap2wake or swipe2wake functionality.  This functionality will reduce your battery life, but I think it is totally worth it, because it means you don't have to fumble for the power button in the dark.  Based on my testing, a completely stock Nexus 7, as configured according to [http://forum.xda-developers.com/nexus-7-2013/general/how-to-improve-nexus-7s-battery-life-t3026498 this] guide, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but as configured, I'm looking at at least 4 days of battery life, which is more than enough for me (see battery life section below for more discussion).
+Now, it's time to update the kernel.  This is necessary to support the doubletap2wake or swipe2wake functionality.  This functionality will reduce your battery life, but I think it is totally worth it, because it means you don't have to fumble for the power button in the dark.
 
 To install ElementalX, I downloaded it from the [http://elementalx.org/devices/nexus-7-2013/ ElementalX website] and again copied it to the platform-tools folder.  Get back to the sideload screen in TWRP, and run "adb sideload [elementalx.file.zip]".  The installer will prompt you for a bunch of options.  I just picked the defaults for now (though I did disable swipe2sleep), though I plan on going back through and optimizing if needed.  Finish the install, reboot, and you're done!
 
 === Xposed Framework ===
 To support immersive mode, change the power button, and change the nav buttons, we need Xposed.  Get the Xposed zip from the [http://forum.xda-developers.com/showthread.php?t=3034811 XDA forum thread].  You know the routine: download it, move it, and sideload it.  This time around, you'll also need the APK (it's not part of the zip).  To install it, you have a couple options.  The easiest in my view is:  [http://android.wonderhowto.com/how-to/android-basics-enable-unknown-sources-sideload-apps-0161947/ enable "Unknown Sources"] on the Nexus, switch the [https://support.google.com/nexus/answer/2840804?hl=en USB mode to file transfer], download the APK to your computer, copy to your Nexus via My Computer->Nexus 7, use [https://play.google.com/store/apps/details?id=com.amaze.filemanager&hl=en Amaze File Manager] to browse to the /sdcard director, and then select the APK and install it.
+
+Xposed, by itself, doesn't do anything.  To make changes, we need modules.  I'm using the following modules for the following purposes:
+
+*[http://repo.xposed.info/module/com.gzplanet.xposed.xperianavbarbuttons Xperia/AOSP NavBar Buttons] - get rid of the multitask button, and change the home button to open TerRemote directly.
+*[http://repo.xposed.info/module/hk.kennethso168.xposed.apmplus Advanced Power Menu+] - add reboot to long-hold power button.
+
+=== Other Apps ===
+I had to install these apps to do support some other features on the Nexus 7:
+
+*[https://play.google.com/store/apps/details?id=com.katecca.screenofflock&hl=en Screen Off and Lock] - I use this app to allow TerRemote to lock the tablet with a button (TerRemote can launch other Apps, but can't directly lock the tablet).
+
+=== Configure the Nexus 7 ===
+To start, I configured my Nexus 7 according to this guide: [http://forum.xda-developers.com/nexus-7-2013/general/how-to-improve-nexus-7s-battery-life-t3026498 How to Improve Nexus 7's Battery Life].
+
+=== Battery Life ===
+Based on my testing, a completely stock Nexus 7, as configured above, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but as configured, I'm looking at at least 4 days of battery life, which is more than enough for me (see battery life section below for more discussion).
