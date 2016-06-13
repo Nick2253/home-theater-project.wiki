@@ -48,5 +48,6 @@ I'm currently equipped with the following:
 = Home Theater Components =
 For the Home Theater, I worked on components in the following order:
 *[[Remote Control]]
-*Main user interface
-*Additional stuff
+*[[Back-end Interface]]
+*[[Main user interface]]
+*[[Additional stuff]]
