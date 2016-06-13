@@ -59,6 +59,8 @@ To install ElementalX, I downloaded it from the [http://elementalx.org/devices/n
 === Xposed Framework ===
 To support immersive mode, change the power button, and change the nav buttons, we need Xposed.  Get the Xposed zip from the [http://forum.xda-developers.com/showthread.php?t=3034811 XDA forum thread].  You know the routine: download it, move it, and sideload it.  This time around, you'll also need the APK (it's not part of the zip).  To install it, you have a couple options.  The easiest in my view is:  [http://android.wonderhowto.com/how-to/android-basics-enable-unknown-sources-sideload-apps-0161947/ enable "Unknown Sources"] on the Nexus, switch the [https://support.google.com/nexus/answer/2840804?hl=en USB mode to file transfer], download the APK to your computer, copy to your Nexus via My Computer->Nexus 7, use [https://play.google.com/store/apps/details?id=com.amaze.filemanager&hl=en Amaze File Manager] to browse to the /sdcard director, and then select the APK and install it.
 
+I did have a problem getting Xposed to install.  Apparently, MM has a really small system partition by default, and Xposed wasn't able to install because there wasn't enough space.  To fix this problem, I downloaded [https://play.google.com/store/apps/details?id=com.jumobile.manager.systemapp&hl=en System App Remover], disabled WiFi, and removed a few of the system apps, like Google Play Games, Google Play Music, Google Play Video, Google Play Newstand.  (Don't remove Google Play itself!!) If you don't disable Wifi, as soon as you remove an app, the store app begins downloading it again, so you can never get rid of it.  If you disable Wifi, and then remove the apps, you can reboot and re-enable Wifi without problems.
+
 Xposed, by itself, doesn't do anything.  To make changes, we need modules.  I'm using the following modules for the following purposes:
 
 *[http://repo.xposed.info/module/com.gzplanet.xposed.xperianavbarbuttons Xperia/AOSP NavBar Buttons] - get rid of the multitask button, and change the home button to open TerRemote directly.
@@ -72,5 +74,13 @@ I had to install these apps to do support some other features on the Nexus 7:
 === Configure the Nexus 7 ===
 To start, I configured my Nexus 7 according to this guide: [http://forum.xda-developers.com/nexus-7-2013/general/how-to-improve-nexus-7s-battery-life-t3026498 How to Improve Nexus 7's Battery Life].
 
+I also made sure to disable all sync functions for Chrome and my Google Account.
+
+The end goal is that the only things I ever receive notifications for are (1) notifications I send to the tablet from EventGhost (if any), (2) notifications for app updates, and (3) notifications for low battery.
+
+I also disabled the lock screen, which I found unnecessary for my purposes.
+
 === Battery Life ===
-Based on my testing, a completely stock Nexus 7, as configured above, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but as configured, I'm looking at at least 4 days of battery life, which is more than enough for me (see battery life section below for more discussion).
+The goal with battery life is to allow the battery to last long enough that if we forget to put it on the charger every once in a while, we won't sit down to a dead tablet.
+
+Based on my testing, my completely stock Nexus 7, as configured above, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but with all the features I've installed above, I'm looking at at least 4 days of battery life, which is more than enough for me.
