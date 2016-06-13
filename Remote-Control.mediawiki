@@ -84,3 +84,15 @@ I also disabled the lock screen, which I found unnecessary for my purposes.
 The goal with battery life is to allow the battery to last long enough that if we forget to put it on the charger every once in a while, we won't sit down to a dead tablet.
 
 Based on my testing, my completely stock Nexus 7, as configured above, will get about 18 days of battery life (sitting completely unused).  I haven't attempted to optimize anything yet, but with all the features I've installed above, I'm looking at at least 4 days of battery life, which is more than enough for me.
+
+== TerRemote ==
+
+TerRemote is the heart and soul of my control scheme.  Its best feature, in my opinion, is its import/export scheme.  When you export your layouts, it creates an "export.ter" file, which is just a zip folder.  Inside are a folder (pics) which contain all the pictures from the layout, and a file (data.txt) which is a JSON file specifying the layout.
+
+It took me a little trial-and-error to figure out all the JSON functions, but it wasn't too difficult.  Right now, I'm still in the initial stages of creating a layout.  My layout, and a batch file I used to make the zip and push it to my tablet for testing, is in the "terremote" folder in this repository.
+
+To create the layout, I'm manually editing the JSON file.  To get some examples, I went through the TerRemote online library, downloaded all the unique layouts I could find (there are a ''ton'' of duplicates), and then exported them.  Unfortunately, on export, the JSON gets randomly ordered in a way that makes it kinda unreadable, though I've gone through and re-orded it to make it easier to edit.
+
+=== Layouts ===
+For my remote, I plan on having 5 layouts: home (main media layout), power (on/off controls of the various devices), inputs (change the input on the receiver/projector), config (advanced configuration for the hardware), and lighting (change home lighting)  I also plan on having two pseudo-layouts: mouse/keyboard (which launches RemoteMouse) and Android Apps (which launches Nova Launcher).
+
