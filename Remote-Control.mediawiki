@@ -105,4 +105,6 @@ I'm not sure if I'm going to need a num-pad layout yet.  In my original idea, I 
 I'm thinking that the config and Android Apps layouts could be "secret" options.  For example, long-press on the input layout button opens the config layout.  This does not infringe my earlier goal of being easy to use, since such options would not ordinarily be needed in day-to-day use.  It would also only be needed by me, and not anyone else.  I might even just make an entire "secret" menu, which gives me all the admin options.
 
 === JSON ===
-[description about JSON]
+TerRemote's JSON is pretty straight forward.  There are six top-level properties:  version, device, server, layouts, designs, and macros.  As far as I can tell, "version" is always 2.  "device" has two properties: display_height and display_width.  For the Nexus 7, these are 1920 and 1200 respectively.
+
+The other properties are arrays.  "server" holds the servers.  I suggest creating the server using TerRemote's GUI, and then exporting after (no sense in trying to manual create something so easy).  "layouts" holds the layouts, "designs" holds the designs for the buttons and widgets in the layouts, and "macros" holds the macros used by the buttons and widgets.
