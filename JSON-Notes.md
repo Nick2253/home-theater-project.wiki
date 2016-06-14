@@ -29,3 +29,12 @@ Example Event with payload:
 "is_durable": false,
 "type": 0
 ```
+
+Example Event Type 3:
+
+```
+"type": 3,
+"event_string": "Fernsehen",
+"command_type": 1,
+"show_layout_type": 0
+```
