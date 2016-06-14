@@ -1,0 +1,15 @@
+I have the following hardware that I'm using for this build:
+
+==HTPC==
+**Core2 Duo E6700
+**4GB RAM
+**GT430 GPU
+
+==Home Theater Equipment==
+*Epson Home Cinema 8350
+*Denon AVR X2200W
+
+==Remote Interface Equipment==
+*Logitech K400
+*Ortek VRC-1100 IR remote
+*Nexus 7 (2013)
