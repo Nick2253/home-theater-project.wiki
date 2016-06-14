@@ -30,6 +30,20 @@ Example Event with payload:
 "type": 0
 ```
 
+Example Event Type 2:
+
+```
+"widget_identifier": "volume",
+"command_type": 0,
+"prop": {
+  "key": "value",
+  "to": "${value}"
+},
+"permanent": true,
+"type": 2,
+"event_string": "${value}"
+```
+
 Example Event Type 3:
 
 ```
