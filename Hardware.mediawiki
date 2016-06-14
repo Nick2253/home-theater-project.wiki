@@ -1,9 +1,9 @@
 I have the following hardware that I'm using for this build:
 
 ==HTPC==
-**Core2 Duo E6700
-**4GB RAM
-**GT430 GPU
+*Core2 Duo E6700
+*4GB RAM
+*GT430 GPU
 
 ==Home Theater Equipment==
 *Epson Home Cinema 8350
