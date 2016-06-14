@@ -6,6 +6,7 @@ as my stream-of-consciousness "build" log, starting with my initial setup, going
 *[[Background]]
 *[[Build Log]]
 *[[Hardware]]
+**[[Remote Control]]
 *[[Software]]
 **[[TerRemote]]
 **[[EventGhost]]
