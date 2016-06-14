@@ -1,0 +1,31 @@
+Event schema:
+```
+"command_type": <int. ??>,  
+"server_name": <string.  Server name, default "-layout-default">,  
+"event_string": <string.  Name of event to launch>,  
+"payload": <string.  default "[]">,  
+"is_durable": <boolean. ??>,  
+"type": <int.  ??>
+```
+
+Example Event:
+
+```
+"command_type": 0,  
+"server_name": "-layout-default",  
+"event_string": "Ledstripwhite",  
+"payload": "[]",  
+"is_durable": false,  
+"type": 0
+```
+
+Example Event with payload:
+
+```
+"command_type": 0,
+"server_name": "-layout-default",
+"event_string": "Volume",
+"payload": "[\"${value}\"]",
+"is_durable": false,
+"type": 0
+```
