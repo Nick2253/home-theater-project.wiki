@@ -3,8 +3,8 @@ Welcome to my Home Theater Project!  This wiki serves to document my home theate
 as my stream-of-consciousness "build" log, starting with my initial setup, going through my design considerations, and finally working through the problems to create a final product.
 
 == Sections ==
-*[[Build Log]]
 *[[Background]]
+*[[Build Log]]
 *[[Hardware]]
 *[[Software]]
 **[[TerRemote]]
