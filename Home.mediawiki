@@ -9,5 +9,5 @@ as my stream-of-consciousness "build" log, starting with my initial setup, going
 *[[Software]]
 **[[TerRemote]]
 **[[EventGhost]]
-**[[Kodi]]]
+**[[Kodi]]
 *[[Pics and Screenshots]]
