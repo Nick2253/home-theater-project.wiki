@@ -52,3 +52,12 @@ Example Event Type 3:
 "command_type": 1,
 "show_layout_type": 0
 ```
+
+Example Event Type 4:
+(I believe that type 4 events are open applications events)
+
+```
+"command_type": 0,
+"application": "com.katecca.screenofflock",
+"type": 4
+```
