@@ -1,4 +1,8 @@
-Event schema:
+## Paths: ##
+
+For both backgrounds and icons, the path field refers to either an "asset" (an internal image) or a "file" (an uploaded/imported image).
+
+###Event schema:###
 ```
 "command_type": <int. ??>,  
 "server_name": <string.  Server name, default "-layout-default">,  
@@ -7,8 +11,8 @@ Event schema:
 "is_durable": <boolean. ??>,  
 "type": <int.  ??>
 ```
-
-Example Event:
+##Events##
+###Example Event:###
 
 ```
 "command_type": 0,  
@@ -19,7 +23,7 @@ Example Event:
 "type": 0
 ```
 
-Example Event with payload:
+###Example Event with payload:###
 
 ```
 "command_type": 0,
@@ -30,7 +34,7 @@ Example Event with payload:
 "type": 0
 ```
 
-Example Event Type 2:
+###Example Event Type 2:###
 
 ```
 "widget_identifier": "volume",
@@ -44,7 +48,7 @@ Example Event Type 2:
 "event_string": "${value}"
 ```
 
-Example Event Type 3:
+###Example Event Type 3:###
 
 ```
 "type": 3,
@@ -53,7 +57,7 @@ Example Event Type 3:
 "show_layout_type": 0
 ```
 
-Example Event Type 4 (I believe that "type 4" events are "open applications" events):
+###Example Event Type 4 (I believe that "type 4" events are "open applications" events):###
 
 ```
 "command_type": 0,
