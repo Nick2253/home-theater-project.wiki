@@ -2,6 +2,7 @@
 
 For both backgrounds and icons, the path field refers to either an "asset" (an internal image) or a "file" (an uploaded/imported image).
 
+##Events##
 ###Event schema:###
 ```
 "command_type": <int. ??>,  
@@ -11,7 +12,7 @@ For both backgrounds and icons, the path field refers to either an "asset" (an i
 "is_durable": <boolean. ??>,  
 "type": <int.  ??>
 ```
-##Events##
+
 ###Example Event:###
 
 ```
