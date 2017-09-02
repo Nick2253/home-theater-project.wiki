@@ -1,0 +1,1 @@
+https://community.openhab.org/t/dashboard-ui-suitable-for-tablets/2329
